@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VFD Keeps Tripping on Overcurrent? Causes and Fixes, in the Right Order</title>
+<meta name="description" content="Stop resetting and hoping. How to work a VFD overcurrent trip properly: trip history, ramps, motor and cable testing, current balance, cooling — and how to prove when the drive itself is at fault."/>
+<link rel="canonical" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/vfd-overcurrent-trip.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="VFD Keeps Tripping on Overcurrent? Causes and Fixes, in the Right Order"/>
+<meta property="og:description" content="Stop resetting and hoping. How to work a VFD overcurrent trip properly: trip history, ramps, motor and cable testing, current balance, cooling — and how to prove when the drive itself is at fault."/>
+<meta property="og:url" content="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/vfd-overcurrent-trip.html"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/">Maintenance Field Notes</a>
+  <nav><a href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/">Portfolio</a> · <a href="https://mahmoudemadeg.gumroad.com">Store</a></nav>
+</header>
+<main>
+<h1>VFD Keeps Tripping on Overcurrent? Causes and Fixes, in the Right Order</h1>
+<p><em>Maintenance Field Notes — by Mahmoud Emad, Senior Electrical Maintenance Engineer</em></p>
+<p>An overcurrent trip on a variable frequency drive is the drive protecting itself — and your motor. Resetting it three times and hoping is not a strategy; the fourth start can be the one that kills the IGBTs. Here is how to work an overcurrent trip properly, in the order that finds the cause fastest.</p>
+<blockquote>
+<p><strong>Safety first.</strong> These are generic first-line checks for trained electrical personnel. Drives store lethal charge in their DC bus after isolation — wait the manufacturer&#x27;s stated discharge time and prove dead before touching terminals. Never insulation-test (megger) through a drive. Follow LOTO and your site procedures.</p>
+</blockquote>
+<h2>First: read the trip history, not just the trip</h2>
+<p>Before resetting anything, record: the fault code, the output current and frequency at the moment of trip, and whether it tripped on <strong>acceleration, at steady speed, or on deceleration</strong>. That single detail splits the fault tree in half:</p>
+<ul>
+<li><strong>Trips on acceleration</strong> → ramp too aggressive for the load, or a genuine mechanical overload/stiction.</li>
+<li><strong>Trips at steady speed</strong> → load surge, process problem, or a developing motor/cable fault.</li>
+<li><strong>Trips on deceleration</strong> → usually overvoltage (a different fault), but a binding load can show as overcurrent too.</li>
+</ul>
+<h2>1. What changed?</h2>
+<p>New load? New settings? A motor swap, a coupling change, a process modification? A large share of &quot;drive faults&quot; begin life as a change nobody told the drive about. Check the parameter file against the last known-good backup before you condemn hardware.</p>
+<h2>2. Is the acceleration ramp realistic for this load?</h2>
+<p>High-inertia loads (fans, centrifuges, loaded conveyors) on a 3-second ramp will trip a correctly sized drive every time. Extend the ramp, check current limit and torque boost settings, and confirm the drive is in the right control mode (V/f vs sensorless vector) for the application.</p>
+<h2>3. Check the motor and cable — with the drive isolated</h2>
+<p>Disconnect the motor at the drive output (drive safely isolated and discharged), then insulation-test the <strong>motor and cable together</strong> from the drive end. A low reading splits further: separate cable from motor at the motor terminal box and test each alone. Earth faults and turn-to-turn failures often announce themselves as &quot;nuisance&quot; overcurrent trips days before they become terminal.</p>
+<h2>4. Measure, don&#x27;t guess: output current balance</h2>
+<p>With the drive running (trip reset, load controlled), clamp all three output phases. Significant imbalance points at the motor or connections; balanced-but-high current points at genuine mechanical load — go and look at the driven machine: bearings, alignment, a binding pump, a choked fan.</p>
+<h2>5. Connections and cooling</h2>
+<p>Loose output terminals heat up, resistance climbs, and trips follow load and temperature. Torque-check output and motor terminals (isolated, of course). While you&#x27;re there: are the drive&#x27;s cooling fans running and heatsink fins clean? A heat-soaked drive derates itself into trips on hot afternoons.</p>
+<h2>6. The process is guilty more often than the drive</h2>
+<p>A VFD faithfully reports the load you give it. A partially closed discharge valve, a scaling-clogged pipeline, product build-up on a mixer — all show up at the drive as overcurrent. Walk the process before you swap the drive. Swapping a healthy drive for the same healthy drive is an expensive way to learn this.</p>
+<h2>When it IS the drive</h2>
+<p>If the motor and cable test clean, current is balanced, the load is verified light, parameters match the backup — and it still trips at low current — suspect current-feedback or gate-drive degradation in the drive itself. Log the evidence, swap in the spare, and send the suspect for repair with your measurements attached. Drives repaired &quot;no fault found&quot; usually just weren&#x27;t given the evidence.</p>
+<hr/>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li>📘 <a href="https://mahmoudemadeg.gumroad.com/l/fhhera">Electrical Troubleshooting Quick Guides</a> — full VFD tripping guide (overcurrent, earth fault, overtemperature, undervoltage, decel overvoltage and more) plus generator and motor fault-finding guides ($14).</li>
+<li>📗 <a href="https://mahmoudemadeg.gumroad.com/l/gehwgu">Preventive Maintenance Master Pack</a> — PM tasks for VFDs &amp; drives, generators, motors, MCC, transformers and PLC/UPS in one Excel system ($19).</li>
+</ul>
+<p><em>Mahmoud Emad is a Senior Electrical Maintenance Engineer / Rig Electrician with the Egyptian Drilling Company, maintaining high-power VFDs (HH Electric, ABB class), generator sets, MCC/switchgear and PLC systems in drilling and heavy industry.</em></p>
+</main>
+<footer>
+  <p><strong>Mahmoud Emad</strong> — Senior Electrical Maintenance Engineer / Rig Electrician, Egyptian Drilling Company. Practical guides and templates for maintenance engineers: <a href="https://mahmoudemadeg.gumroad.com">mahmoudemadeg.gumroad.com</a></p>
+  <p class="fine">© Mahmoud Emad. Generic standard-practice guidance for trained personnel — always follow your site procedures and the manufacturer's manual.</p>
+</footer>
+</body>
+</html>
