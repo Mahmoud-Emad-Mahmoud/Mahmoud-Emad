@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Motor Keeps Tripping on Overload? Thermal Relay, Load and Single-Phasing Checks in Order</title>
+<meta name="description" content="A motor that keeps tripping on overload is usually failed by something simple. Thermal relay setting, real running current, single-phasing, voltage and load — in the order that finds the cause fastest."/>
+<link rel="canonical" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/motor-overload-trip.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Motor Keeps Tripping on Overload? Thermal Relay, Load and Single-Phasing Checks in Order"/>
+<meta property="og:description" content="A motor that keeps tripping on overload is usually failed by something simple. Thermal relay setting, real running current, single-phasing, voltage and load — in the order that finds the cause fastest."/>
+<meta property="og:url" content="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/motor-overload-trip.html"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/">Maintenance Field Notes</a>
+  <nav><a href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/">Portfolio</a> · <a href="https://mahmoudemadeg.gumroad.com">Store</a></nav>
+</header>
+<main>
+<h1>Motor Keeps Tripping on Overload? Thermal Relay, Load and Single-Phasing Checks in Order</h1>
+<p><em>Maintenance Field Notes — by Mahmoud Emad, Senior Electrical Maintenance Engineer</em></p>
+<p>The motor starts, runs for a while, then the overload trips. You reset it, it runs again — for a shorter time this time — and trips again. Or it trips the instant it starts. Either way, somebody is about to suggest turning the overload setting up, and that is exactly the move you must not make until you know why it is tripping.</p>
+<p>An overload relay is not a nuisance device. It is the only thing standing between a stalled motor and a burnt winding. Work this list in order and you will find the cause before the motor finds it for you.</p>
+<blockquote>
+<p><strong>Safety first.</strong> These are generic first-line checks for trained electrical personnel. Isolate and lock out (LOTO) before opening terminal boxes or touching conductors, and prove dead before you work. Never insulation-test a motor while it is connected to a drive or electronic starter. Follow your site procedures and the manufacturer&#x27;s manual.</p>
+</blockquote>
+<h2>First: what tripped, and when?</h2>
+<p>Before you touch anything, record three facts: <strong>what</strong> tripped (thermal overload relay, motor circuit breaker, or the VFD), <strong>when</strong> it tripped (on start, after minutes of running, or only under full load), and <strong>how hot</strong> the motor frame feels. That combination narrows the fault tree fast:</p>
+<ul>
+<li><strong>Trips on start, motor cold</strong> → starting problem or a wrong relay setting, not a hot motor.</li>
+<li><strong>Trips after running, motor hot</strong> → genuine overload, cooling failure, or a developing winding fault.</li>
+<li><strong>Trips only under load</strong> → the load is real; go and look at the driven machine.</li>
+</ul>
+<h2>1. Is the overload relay set to the motor&#x27;s actual full-load current?</h2>
+<p>This is the single most common cause, and it takes thirty seconds to check. Read the <strong>nameplate full-load current (FLC)</strong> — not the breaker rating, not the contactor rating, not the number someone wrote on the panel in marker — and compare it with the overload relay&#x27;s dial setting. The setting should match the nameplate FLC for the voltage the motor is actually wired for.</p>
+<p>The classic trap: a motor was swapped for a different frame, or rewound, or reconnected from star to delta, and nobody touched the relay. A relay set for the old motor&#x27;s 12 A will trip a new 18 A motor on every heavy start. Equally, a relay left at its maximum after a &quot;temporary&quot; fix is no protection at all. If the setting does not match the nameplate, correct it — and find out who changed it and why.</p>
+<h2>2. Measure the real running current — all three phases</h2>
+<p>Clip a clamp meter on each phase while the motor runs under normal load. Three numbers tell you almost everything:</p>
+<ul>
+<li><strong>All three phases at or below nameplate FLC, relay still trips</strong> → the relay itself is suspect (worn bimetal, wrong trip class, or a faulty heater), or the motor is running hotter than the current suggests. Suspect cooling or ambient temperature before you condemn the motor.</li>
+<li><strong>All three phases above FLC</strong> → the motor genuinely is overloaded. The problem is the load, not the protection. Go to step 5.</li>
+<li><strong>One phase low or zero, the other two high</strong> → you have lost a phase. Go straight to step 3 — and do not keep running the motor like this.</li>
+</ul>
+<h2>3. Single-phasing: the quiet motor killer</h2>
+<p>A three-phase motor running on two phases will keep turning — and draw roughly 1.7 times its normal current in the surviving phases, which is exactly why the overload trips. The motor sounds rough, runs hot, and will burn out if you keep resetting. Find the missing phase:</p>
+<ul>
+<li><strong>Blown fuse</strong> in one leg of the supply or starter — check all three, not just the one you suspect.</li>
+<li><strong>Contactor trouble</strong> — a pitted or burnt pole, a contactor that is not closing fully on all three poles, or a loose control wire dropping one pole out.</li>
+<li><strong>Loose or burnt terminal</strong> in the starter, isolator, or motor terminal box — look for discolouration and heat marks; a thermal camera or even a careful hand-check after isolation finds these fast.</li>
+<li><strong>Broken conductor or bad joint</strong> in the cable run, especially at glands and junction boxes.</li>
+</ul>
+<p>Fix the phase loss first. Never &quot;solve&quot; single-phasing by raising the overload setting — that just lets the motor cook on two phases until it fails.</p>
+<h2>4. Check the supply voltage — low volts mean high amps</h2>
+<p>A motor is a constant-power machine: drop the voltage and it draws more current to deliver the same work. Measure line-to-line voltage at the motor terminals <strong>while running</strong>, and compare it with the nameplate. More than about 5% below nominal is already pushing current up, and voltage <strong>imbalance</strong> between phases is worse — even a 2–3% imbalance can raise winding temperature dramatically, because the negative-sequence current it creates heats the rotor without doing useful work.</p>
+<p>Causes to hunt: an overloaded transformer tap, a long undersized cable run with excessive voltage drop under load, or a supply problem upstream that only shows when the plant is busy. If the voltage sags only when this motor starts, look at the starting method and the cable sizing, not the motor.</p>
+<h2>5. Is the load real? Go and look at the driven machine</h2>
+<p>The motor is usually telling the truth about the load. Before you touch the electrics again, walk to the machine it drives:</p>
+<ul>
+<li><strong>Pumps</strong>: a partially closed discharge valve, a clogged strainer, a worn impeller rubbing, or a pump running off its curve.</li>
+<li><strong>Fans</strong>: blocked inlet, build-up on the blades, a damper jammed shut.</li>
+<li><strong>Conveyors and mixers</strong>: jammed material, a seized idler, product build-up, a bearing that has started to drag.</li>
+<li><strong>Compressors</strong>: a sticking unloader valve or a head-pressure problem.</li>
+</ul>
+<p>If the load is genuinely heavier than the motor was sized for, the fix is mechanical or process — a bigger motor, a reduced load, or a different duty — not a bigger overload setting.</p>
+<h2>6. The motor itself: cooling, duty, and winding health</h2>
+<p>If current, voltage and load all check out and it still trips hot, look at the motor:</p>
+<ul>
+<li><strong>Cooling</strong>: is the fan cover blocked with dust, product or lagging? Is the cooling fan itself damaged or running backwards after a rewire? A motor in a hot room with no airflow derates itself fast.</li>
+<li><strong>Duty cycle</strong>: a motor rated for intermittent duty (S2/S3) that has quietly become continuous duty will trip on thermal overload exactly as designed. Check the duty rating against how the plant actually uses it.</li>
+<li><strong>Winding condition</strong>: with the motor isolated, measure insulation resistance and winding resistance phase to phase. A falling insulation reading or an unbalanced winding resistance points at a developing fault — deal with it on a planned shutdown, not at 2 a.m. after a burnout.</li>
+</ul>
+<h2>The pattern behind the list</h2>
+<p>Notice the order: <strong>setting → measurement → supply → load → motor</strong>. Each step either clears a suspect or hands you the next one, and the cheapest, most common causes come first. The overload relay is the messenger — shooting it by turning the dial up is the one move that guarantees the next call-out is a rewind, not a reset.</p>
+<hr/>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li>📘 <a href="https://mahmoudemadeg.gumroad.com/l/fhhera">Electrical Troubleshooting Quick Guides</a> — full motor fault-finding guides (overload, single-phasing, insulation failure, bearing and starting faults) plus generator and VFD guides ($14).</li>
+<li>📗 <a href="https://mahmoudemadeg.gumroad.com/l/gehwgu">Preventive Maintenance Master Pack</a> — PM tasks for motors, MCC and starters, generators, VFDs, transformers and PLC/UPS in one Excel system ($19).</li>
+</ul>
+<p><em>Mahmoud Emad is a Senior Electrical Maintenance Engineer / Rig Electrician with the Egyptian Drilling Company, maintaining generator sets, high-power VFDs, MCC/switchgear and PLC systems in drilling and heavy industry.</em></p>
+</main>
+<footer>
+  <p><strong>Mahmoud Emad</strong> — Senior Electrical Maintenance Engineer / Rig Electrician, Egyptian Drilling Company. Practical guides and templates for maintenance engineers: <a href="https://mahmoudemadeg.gumroad.com">mahmoudemadeg.gumroad.com</a></p>
+  <p class="fine">© Mahmoud Emad. Generic standard-practice guidance for trained personnel — always follow your site procedures and the manufacturer's manual.</p>
+</footer>
+</body>
+</html>
