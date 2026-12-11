@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Generator Battery Keeps Going Flat? Charging, Cranking and Standby Checks in Order</title>
+<meta name="description" content="A standby generator that will not crank is usually failed by its battery or charger, not its engine. Cranking-voltage tests, float charge, connections, parasitic drain and battery condition — in the order that finds the cause fastest."/>
+<link rel="canonical" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/generator-battery-charging.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Generator Battery Keeps Going Flat? Charging, Cranking and Standby Checks in Order"/>
+<meta property="og:description" content="A standby generator that will not crank is usually failed by its battery or charger, not its engine. Cranking-voltage tests, float charge, connections, parasitic drain and battery condition — in the order that finds the cause fastest."/>
+<meta property="og:url" content="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/generator-battery-charging.html"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/">Maintenance Field Notes</a>
+  <nav><a href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/">Portfolio</a> · <a href="https://mahmoudemadeg.gumroad.com">Store</a></nav>
+</header>
+<main>
+<h1>Generator Battery Keeps Going Flat? Charging, Cranking and Standby Checks in Order</h1>
+<p><em>Maintenance Field Notes — by Mahmoud Emad, Senior Electrical Maintenance Engineer</em></p>
+<p>The mains fails at 2 a.m., the auto-start signal goes out — and the generator cranks slowly, groans, and gives up. Or it does not crank at all. The engine is fine. The fuel is fine. The thing that killed your standby set was sitting quietly in the battery box for months, losing capacity a little more every week, and nobody noticed because a battery on float charge always <em>looks</em> healthy on a voltmeter.</p>
+<p>That is why battery and charging failures are the silent standby killer: they give you no warning during normal operation and fail you at the exact moment the set is needed. Work this list in order and you will find the weakness before the next outage does.</p>
+<blockquote>
+<p><strong>Safety first.</strong> These are generic first-line checks for trained electrical personnel. Batteries store serious energy: remove jewellery, use insulated tools, and never short the terminals. Charging lead-acid batteries produces hydrogen gas — ventilate the battery area and keep sparks and flames away. Battery electrolyte is corrosive acid; wear eye protection and gloves. Isolate and lock out (LOTO) the set before working on starter circuits, and follow your site procedures and the manufacturer&#x27;s manual.</p>
+</blockquote>
+<h2>First: what exactly happened?</h2>
+<p>Before you charge anything or swap parts, record three facts: <strong>what the set did</strong> (no crank, slow crank, cranked but would not fire, or started then died), <strong>what the controller showed</strong> (low battery voltage alarm, charger fault, fail to start), and <strong>what the battery voltage was</strong> at rest and during cranking if you have it. That combination separates a flat battery from a charging failure from a starter-circuit problem:</p>
+<ul>
+<li><strong>Slow, laboured cranking</strong> → battery capacity, cable connections, or starter motor.</li>
+<li><strong>Clicking solenoid, no crank</strong> → voltage collapsing under load: battery or a high-resistance connection.</li>
+<li><strong>Cranks normally, will not fire</strong> → probably not the battery at all; look at fuel and controls.</li>
+<li><strong>Starts, then the charger alarm comes up</strong> → the engine-driven charging side needs attention.</li>
+</ul>
+<h2>1. Measure the battery properly — resting voltage is only half the story</h2>
+<p>A healthy, fully charged 12 V lead-acid battery rests at roughly <strong>12.6–12.8 V</strong>; a 24 V bank (two in series) at roughly <strong>25.2–25.6 V</strong>. Below about 12.4 V per battery, it is significantly discharged. But resting voltage alone lies: a sulphated battery with almost no capacity left can still show a respectable voltage with no load on it.</p>
+<p>The honest test is voltage <strong>during cranking</strong>. Have someone crank the set (or run the weekly test) while you watch the meter on the battery terminals. A healthy bank holds up — as a rule of thumb it should not sag below roughly <strong>9–10 V per 12 V battery</strong> during cranking. If it dives well below that, the battery cannot deliver cranking current, whatever its resting voltage said. If the voltage at the battery holds but the starter still struggles, the loss is in the cables and connections — go to step 3.</p>
+<h2>2. Is the charger actually charging?</h2>
+<p>Most standby sets have two charging sources: a mains-powered battery charger that maintains the bank while the set stands by, and the engine-driven alternator that charges while it runs. Check both.</p>
+<ul>
+<li><strong>Float voltage</strong>: with the set stopped and the charger on, you should see a steady float of roughly <strong>13.5–13.8 V per 12 V battery</strong> (27–27.6 V for a 24 V bank), depending on battery type and temperature. No float voltage means the charger is dead, switched off, or has lost its AC supply — check its breaker first; a tripped charger breaker is embarrassingly common.</li>
+<li><strong>Charging current</strong>: a charger holding a full battery should be delivering very little current. A charger working hard week after week means the battery is not holding charge, or something is draining it.</li>
+<li><strong>Engine alternator</strong>: with the set running, voltage should rise to the alternator&#x27;s regulated output, typically around <strong>14 V per 12 V battery</strong>. If voltage falls while running, check the alternator belt, its connections, and the charge warning lamp circuit — on many alternators the warning lamp is part of the excitation circuit, and a blown lamp means no charging at all.</li>
+</ul>
+<h2>3. Connections: the cheapest fault, the most common</h2>
+<p>Cranking current is hundreds of amps. A connection that looks fine can drop volts under that load if it is loose, corroded, or clamped over paint and oxide. Inspect every joint in the starter circuit: battery posts and clamps, the earth strap to the engine block, the starter solenoid terminals, and any battery isolator switch.</p>
+<p>Look for white or green corrosion, loose clamps you can twist by hand, and heat discolouration. The voltage-drop test finds what eyes miss: measure between the battery post itself and the clamp while cranking — more than a few tenths of a volt across any single joint means that joint is your problem. Clean to bright metal, tighten properly, and protect with a suitable terminal coating.</p>
+<h2>4. Parasitic drain: who is eating the battery?</h2>
+<p>If the battery goes flat over days or weeks despite a working charger — or the charger has to work constantly to hold it — something may be drawing current with the set stopped: a controller left in manual, a faulty relay holding in, a jacket-water heater control fault, or an accessory wired straight to the battery. Clamp a DC meter on the battery cable with everything in its normal standby state. Standby draw should be small and known. Anything unexpected, hunt it circuit by circuit by pulling fuses one at a time and watching the meter.</p>
+<h2>5. Battery condition: age, electrolyte and sulphation</h2>
+<p>Batteries are consumables with a service life, and standby duty is hard on them: long periods on float, rare deep discharge, hot engine rooms. Check:</p>
+<ul>
+<li><strong>Age</strong>: read the date code. A starting battery beyond about <strong>4–5 years</strong> in a hot environment is living on borrowed time, whatever the meter says. Plan replacement before it plans your outage.</li>
+<li><strong>Electrolyte level</strong> (flooded types): plates exposed above the electrolyte are damaged plates. Top up with distilled water only, never acid, and investigate why the level fell — overcharging boils electrolyte away.</li>
+<li><strong>Case and terminals</strong>: swelling, cracks, leaks, or heavy corrosion mean replacement, not cleaning.</li>
+<li><strong>Specific gravity</strong> (flooded types with accessible cells): a hydrometer reading that is low, or one cell far below the others, tells you the battery is sulphated or has a dead cell. One dead cell in a series bank drags the whole bank down.</li>
+</ul>
+<p>A proper capacity or conductance test, done on a schedule and recorded, beats guessing. Trend the results: a battery whose cranking voltage sags a little more every quarter is telling you its replacement date.</p>
+<h2>6. The standby routine that prevents all of this</h2>
+<p>Batteries rarely fail suddenly; they fail gradually and unobserved. The fix is a routine, not a hero:</p>
+<ul>
+<li><strong>Weekly</strong>: run the set on load or at least a proper start test, and record battery voltage before, during and after cranking — the trend is the early warning.</li>
+<li><strong>Monthly</strong>: check charger float voltage and current, electrolyte levels, terminal condition, and battery area ventilation.</li>
+<li><strong>Quarterly or half-yearly</strong>: capacity or conductance test, voltage-drop check on the starter circuit, and a review of battery age against planned replacement.</li>
+</ul>
+<p>Write the numbers down. &quot;Battery OK&quot; in a logbook is worthless; &quot;25.4 V rest, 19.8 V cranking, charger float 27.4 V&quot; is a health record you can trend.</p>
+<h2>The pattern behind the list</h2>
+<p>Notice the order: <strong>symptom → battery under load → charger → connections → drain → condition → routine</strong>. A standby generator is only as reliable as the weakest link in its starting chain, and that link is almost never the engine. Test the battery the way the outage will test it — under cranking load — and the silent killer stops being silent.</p>
+<hr/>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li>📘 <a href="https://mahmoudemadeg.gumroad.com/l/fdtjc">Generator Maintenance Logbook &amp; Service Record</a> — record run hours, battery and charging checks, service history and load tests in one Excel system, with a service planner that flags what is overdue ($19).</li>
+<li>📗 <a href="https://mahmoudemadeg.gumroad.com/l/fhhera">Electrical Troubleshooting Quick Guides</a> — full generator fault-finding guides (no-start, charging, protection trips) plus motor and VFD guides ($14).</li>
+</ul>
+<p><em>Mahmoud Emad is a Senior Electrical Maintenance Engineer / Rig Electrician with the Egyptian Drilling Company, maintaining generator sets, high-power VFDs, MCC/switchgear and PLC systems in drilling and heavy industry.</em></p>
+</main>
+<footer>
+  <p><strong>Mahmoud Emad</strong> — Senior Electrical Maintenance Engineer / Rig Electrician, Egyptian Drilling Company. Practical guides and templates for maintenance engineers: <a href="https://mahmoudemadeg.gumroad.com">mahmoudemadeg.gumroad.com</a></p>
+  <p class="fine">© Mahmoud Emad. Generic standard-practice guidance for trained personnel — always follow your site procedures and the manufacturer's manual.</p>
+</footer>
+</body>
+</html>
