@@ -15,22 +15,44 @@
 </header>
 
 <section id="settings" class="hidden">
-  <label>Provider / المزود
-    <select id="provider">
-      <option value="openai">OpenAI-compatible (OpenAI, DeepSeek, OpenRouter…)</option>
-      <option value="anthropic">Anthropic (Claude)</option>
+  <label>Mode / الوضع
+    <select id="mode">
+      <option value="bridge" selected>Muse bridge (no API key) — عبر Muse، من غير مفتاح</option>
+      <option value="api">API key (direct) — بمفتاح API مباشرة</option>
     </select>
   </label>
-  <label>Base URL <span class="hint">(OpenAI-compatible only)</span>
-    <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1"/>
-  </label>
-  <label>Model / الموديل
-    <input id="model" type="text" placeholder="gpt-4o-mini"/>
-  </label>
-  <label>API key / مفتاح API
-    <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off"/>
-  </label>
-  <p class="hint">🔒 The key is stored only in this browser's localStorage on your machine. It is never sent anywhere except directly to the provider you chose. المفتاح بيتحفظ على جهازك بس.</p>
+
+  <div id="bridgeSettings" class="group">
+    <label>Relay URL / رابط الريلاي
+      <input id="relayUrl" type="text" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"/>
+    </label>
+    <label>Shared secret / السيكرت المشترك
+      <input id="relaySecret" type="password" placeholder="نفس السيكرت اللي في Apps Script" autocomplete="off"/>
+    </label>
+    <p class="hint">🌉 One-time setup (your own Google Sheet + Apps Script relay):
+      see <b>relay/DEPLOY_AR.md</b>. الطلب بيعدي على الشيت بتاعك و Muse بيرد عليه،
+      عادةً في ١–٣ دقايق. The URL + secret are stored only in this browser's localStorage.</p>
+  </div>
+
+  <div id="apiSettings" class="group hidden">
+    <label>Provider / المزود
+      <select id="provider">
+        <option value="openai">OpenAI-compatible (OpenAI, DeepSeek, OpenRouter…)</option>
+        <option value="anthropic">Anthropic (Claude)</option>
+      </select>
+    </label>
+    <label>Base URL <span class="hint">(OpenAI-compatible only)</span>
+      <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1"/>
+    </label>
+    <label>Model / الموديل
+      <input id="model" type="text" placeholder="gpt-4o-mini"/>
+    </label>
+    <label>API key / مفتاح API
+      <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off"/>
+    </label>
+    <p class="hint">🔒 The key is stored only in this browser's localStorage on your machine. It is never sent anywhere except directly to the provider you chose. المفتاح بيتحفظ على جهازك بس.</p>
+  </div>
+
   <label class="check">
     <input id="confirmDestructive" type="checkbox" checked/>
     Ask before overwriting / clearing non-empty cells
@@ -46,7 +68,8 @@
     • «اعمل جدول صيانة للمولدات ونسّقه»<br/>
     • «احسب مجموع عمود التكلفة وحطه تحت الجدول»<br/>
     • “Add a bar chart of downtime by equipment”<br/>
-    <span class="hint">Tip: Ctrl+Z in Excel undoes my edits. / التراجع بـ Ctrl+Z</span>
+    <span class="hint">Default mode: Muse bridge (no API key) — الرد بياخد عادةً ١–٣ دقايق.
+    Tip: Ctrl+Z in Excel undoes my edits. / التراجع بـ Ctrl+Z</span>
   </div>
 </main>
 
@@ -56,6 +79,7 @@
   <textarea id="input" rows="3" placeholder="اكتب طلبك هنا… / Ask me to edit this workbook…"></textarea>
   <div class="row">
     <button id="sendBtn" type="button">Send / إرسال</button>
+    <button id="cancelBtn" type="button" class="secondary hidden">⏹ Cancel waiting / إلغاء الانتظار</button>
     <button id="clearBtn" type="button" class="secondary">Clear chat</button>
   </div>
 </footer>

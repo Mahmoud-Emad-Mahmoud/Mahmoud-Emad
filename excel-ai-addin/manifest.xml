@@ -18,7 +18,7 @@
   <ProviderName>Mahmoud Emad</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Excel AI Assistant"/>
-  <Description DefaultValue="Chat with an AI inside Excel: read, write, format, chart and organise your workbook in Arabic or English. Uses your own API key."/>
+  <Description DefaultValue="Chat with AI inside Excel: read, write, format, chart and organise your workbook in Arabic or English. Default Muse bridge mode (no API key, via your own Google Sheet relay) or your own API key."/>
   <IconUrl DefaultValue="https://Mahmoud-Emad-Mahmoud.github.io/Mahmoud-Emad/assets/img/profile.jpg"/>
   <HighResolutionIconUrl DefaultValue="https://Mahmoud-Emad-Mahmoud.github.io/Mahmoud-Emad/assets/img/profile.jpg"/>
   <SupportUrl DefaultValue="https://Mahmoud-Emad-Mahmoud.github.io/Mahmoud-Emad/excel-ai-addin/"/>
@@ -91,7 +91,7 @@
         <bt:String id="Button.Label" DefaultValue="Open AI Chat"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="GetStarted.Description" DefaultValue="Open the AI chat pane, add your own API key in Settings, and ask in Arabic or English."/>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the AI chat pane, connect Muse bridge (no API key) or add your own API key in Settings, and ask in Arabic or English."/>
         <bt:String id="Button.Tooltip" DefaultValue="Chat with AI to read and edit this workbook"/>
       </bt:LongStrings>
     </Resources>

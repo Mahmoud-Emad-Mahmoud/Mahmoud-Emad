@@ -11,6 +11,7 @@ button:disabled { opacity: .55; cursor: wait; }
 #settings { background: #fff; border-bottom: 1px solid #ddd; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 #settings label { font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
 #settings label.check { flex-direction: row; align-items: flex-start; font-weight: 400; gap: 8px; }
+#settings .group { display: flex; flex-direction: column; gap: 10px; }
 #settings input[type=text], #settings input[type=password], #settings select { padding: 7px; border: 1px solid #bbb; border-radius: 6px; font-size: 13px; width: 100%; }
 .hint { font-size: 11px; color: #666; font-weight: 400; }
 .hidden { display: none !important; }
