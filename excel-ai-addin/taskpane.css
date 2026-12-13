@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; background: #f6f7f9; color: #1b1b1b; }
+header { background: #107c41; color: #fff; padding: 10px 12px; }
+.title { font-size: 17px; font-weight: 700; }
+.subtitle { font-size: 12px; opacity: .92; margin: 2px 0 8px; }
+button { background: #107c41; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
+button:hover { background: #0b5c30; }
+button.secondary { background: #e1e4e8; color: #24292e; }
+button:disabled { opacity: .55; cursor: wait; }
+#settingsBtn { background: rgba(255,255,255,.18); padding: 5px 10px; font-size: 12px; }
+#settings { background: #fff; border-bottom: 1px solid #ddd; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+#settings label { font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+#settings label.check { flex-direction: row; align-items: flex-start; font-weight: 400; gap: 8px; }
+#settings input[type=text], #settings input[type=password], #settings select { padding: 7px; border: 1px solid #bbb; border-radius: 6px; font-size: 13px; width: 100%; }
+.hint { font-size: 11px; color: #666; font-weight: 400; }
+.hidden { display: none !important; }
+#chat { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { padding: 9px 11px; border-radius: 10px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; max-width: 96%; }
+.msg.user { background: #d9ead3; align-self: flex-end; }
+.msg.assistant { background: #fff; border: 1px solid #e0e0e0; align-self: flex-start; }
+.msg.action { background: #fff8e1; border: 1px dashed #d9a400; font-size: 12px; align-self: stretch; font-family: Consolas, monospace; }
+.msg.error { background: #fdecea; border: 1px solid #e57373; align-self: stretch; }
+#status { padding: 6px 12px; font-size: 12px; color: #555; background: #eceff1; }
+footer { padding: 10px 12px; background: #fff; border-top: 1px solid #ddd; }
+textarea { width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical; }
+.row { display: flex; gap: 8px; margin-top: 8px; }

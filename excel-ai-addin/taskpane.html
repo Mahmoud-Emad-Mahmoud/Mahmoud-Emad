@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Excel AI Assistant</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css"/>
+</head>
+<body>
+<header>
+  <div class="title">🤖 Excel AI Assistant</div>
+  <div class="subtitle">مساعد ذكاء اصطناعي داخل إكسيل — اكتب بالعربي أو الإنجليزي</div>
+  <button id="settingsBtn" type="button">⚙️ Settings / الإعدادات</button>
+</header>
+
+<section id="settings" class="hidden">
+  <label>Provider / المزود
+    <select id="provider">
+      <option value="openai">OpenAI-compatible (OpenAI, DeepSeek, OpenRouter…)</option>
+      <option value="anthropic">Anthropic (Claude)</option>
+    </select>
+  </label>
+  <label>Base URL <span class="hint">(OpenAI-compatible only)</span>
+    <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1"/>
+  </label>
+  <label>Model / الموديل
+    <input id="model" type="text" placeholder="gpt-4o-mini"/>
+  </label>
+  <label>API key / مفتاح API
+    <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off"/>
+  </label>
+  <p class="hint">🔒 The key is stored only in this browser's localStorage on your machine. It is never sent anywhere except directly to the provider you chose. المفتاح بيتحفظ على جهازك بس.</p>
+  <label class="check">
+    <input id="confirmDestructive" type="checkbox" checked/>
+    Ask before overwriting / clearing non-empty cells
+    <span class="hint">اسألني قبل الكتابة فوق بيانات موجودة أو المسح</span>
+  </label>
+  <button id="saveSettings" type="button">Save settings / حفظ</button>
+  <span id="settingsSaved" class="hint"></span>
+</section>
+
+<main id="chat" aria-live="polite">
+  <div class="msg assistant">
+    أهلاً يا باشمهندس 👋 أنا شايف الشيت المفتوح. اطلب مني مثلاً:<br/>
+    • «اعمل جدول صيانة للمولدات ونسّقه»<br/>
+    • «احسب مجموع عمود التكلفة وحطه تحت الجدول»<br/>
+    • “Add a bar chart of downtime by equipment”<br/>
+    <span class="hint">Tip: Ctrl+Z in Excel undoes my edits. / التراجع بـ Ctrl+Z</span>
+  </div>
+</main>
+
+<div id="status" class="hidden"></div>
+
+<footer>
+  <textarea id="input" rows="3" placeholder="اكتب طلبك هنا… / Ask me to edit this workbook…"></textarea>
+  <div class="row">
+    <button id="sendBtn" type="button">Send / إرسال</button>
+    <button id="clearBtn" type="button" class="secondary">Clear chat</button>
+  </div>
+</footer>
+
+<script src="taskpane.js"></script>
+</body>
+</html>
