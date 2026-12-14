@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Insulation Resistance Reading Low? What Megger, PI and DAR Numbers Actually Mean</title>
+<meta name="description" content="A single megger reading means little without temperature, timing and trend. How to set up an insulation resistance test properly, read megohms, DAR and polarisation index, and tell moisture, dirt and ageing apart."/>
+<link rel="canonical" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/insulation-resistance-testing.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Insulation Resistance Reading Low? What Megger, PI and DAR Numbers Actually Mean"/>
+<meta property="og:description" content="A single megger reading means little without temperature, timing and trend. How to set up an insulation resistance test properly, read megohms, DAR and polarisation index, and tell moisture, dirt and ageing apart."/>
+<meta property="og:url" content="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/insulation-resistance-testing.html"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/">Maintenance Field Notes</a>
+  <nav><a href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/">Portfolio</a> · <a href="https://mahmoudemadeg.gumroad.com">Store</a></nav>
+</header>
+<main>
+<h1>Insulation Resistance Reading Low? What Megger, PI and DAR Numbers Actually Mean</h1>
+<p><em>Maintenance Field Notes — by Mahmoud Emad, Senior Electrical Maintenance Engineer</em></p>
+<p>You megger a motor during a shutdown and the needle settles at 8 MΩ. Is that motor dying, or is it fine? The supervisor wants an answer, production wants the machine back, and the number on the tester seems to support whichever opinion walked into the room first.</p>
+<p>That confusion is normal, because a single insulation-resistance reading means very little on its own. Temperature, humidity, surface dirt, test voltage and how long you held the test all move the number. Read it properly — with the conditions recorded and a trend behind it — and it becomes one of the best early warnings you have. Read it as a pass/fail stamp and it will mislead you in both directions.</p>
+<blockquote>
+<p><strong>Safety first.</strong> Insulation testing applies hundreds or thousands of volts DC to equipment that must be isolated, locked out (LOTO) and proved dead before you connect anything. Discharge the winding to earth before and after every test — a large motor or a long cable stores charge like a capacitor and can give a serious shock after the tester is removed. Never megger through a VFD, soft starter, surge suppressor or control electronics: disconnect them first. Follow your site procedures and the manufacturer&#x27;s manual for test voltages and limits.</p>
+</blockquote>
+<h2>First: set the test up so the number can be trusted</h2>
+<p>Most &quot;bad&quot; readings I have chased were bad tests, not bad motors. Before you interpret anything:</p>
+<ul>
+<li><strong>Isolate and disconnect.</strong> Open the links or disconnect the cable at the motor terminal box so you know whether you are testing the motor, the cable, or both. A wet cable dragging a healthy motor&#x27;s reading down is a classic.</li>
+<li><strong>Disconnect electronics.</strong> VFDs, soft starters, power-factor capacitors, surge arresters and electronic relays must be out of circuit. The test voltage that is harmless to a winding can destroy a drive&#x27;s output stage.</li>
+<li><strong>Choose the test voltage for the rating.</strong> As a general guide, 500 V DC is commonly used for low-voltage machines up to about 1,000 V, and 1,000 V or higher for medium-voltage windings — but the manufacturer&#x27;s instruction wins over any rule of thumb, especially on older or suspect insulation.</li>
+<li><strong>Clean and dry the terminal box.</strong> Surface leakage across dirty, damp bushings and cable ends is in parallel with your winding. Wipe down, dry out, and use the tester&#x27;s guard terminal where surface leakage is suspected.</li>
+<li><strong>Record the conditions.</strong> Winding temperature (or at least ambient), humidity, test voltage, and the reading at set times. A number without its conditions cannot be trended, and an untrendable number is nearly useless.</li>
+</ul>
+<h2>1. What the megohm value itself tells you</h2>
+<p>Insulation resistance falls as temperature rises — roughly halving for every 10 °C increase — so a hot motor just taken off load will always read lower than the same motor cold. Correct readings to a common reference temperature (40 °C is the usual convention in IEEE 43 practice) before comparing them with past results or with limits.</p>
+<p>For a minimum acceptable value, the long-standing rule of thumb from IEEE 43 is about <strong>1 MΩ per kV of rated voltage, plus 1 MΩ</strong>, corrected to 40 °C. That is a floor, not a target: a healthy modern low-voltage motor normally reads far higher — tens to hundreds of megohms, often off the top of the scale. Treat the rule as &quot;below this, do not energise without investigation,&quot; and set your plant&#x27;s own action levels well above it. Many plants investigate a low-voltage motor that drops below roughly 10 MΩ, or one whose reading has fallen sharply from its own history, long before it reaches the theoretical minimum.</p>
+<p>The trend matters more than the absolute value. A motor that has read 200 MΩ for five years and now reads 40 MΩ is telling you something changed — moisture, contamination, or ageing — even though 40 MΩ still &quot;passes.&quot; A motor that has sat at 15 MΩ for years in a humid plant, stable and dry inside, may be less worrying than the one that just fell.</p>
+<h2>2. DAR and PI: let time do the diagnosing</h2>
+<p>A spot reading mixes together several currents: charging current, absorption current, and true leakage through the insulation. Healthy, dry insulation absorbs charge slowly, so its apparent resistance keeps rising for minutes. Wet or contaminated insulation leaks steadily, so the reading stays flat. Ratio tests exploit exactly that:</p>
+<ul>
+<li><strong>Dielectric Absorption Ratio (DAR)</strong> = reading at 60 seconds ÷ reading at 30 seconds. A quick check: around 1.25 or below is poor, roughly 1.4–1.6 is fair, and above about 1.6 is good.</li>
+<li><strong>Polarisation Index (PI)</strong> = reading at 10 minutes ÷ reading at 1 minute, the IEEE 43 method for larger and medium-voltage machines. Below 1.0 is dangerous, 1.0–2.0 is questionable, 2.0–4.0 is good, and above 4.0 is excellent for most insulation classes.</li>
+</ul>
+<p>Two cautions keep these ratios honest. First, if the one-minute reading is already extremely high — thousands of megohms on a clean, dry winding — the ratio becomes meaningless, because there is almost no absorption current left to measure; a low PI on a very high reading is not a fault. Second, ratios do not replace the absolute value: a winding can show a decent PI and still sit below a safe minimum resistance. Use both, together.</p>
+<h2>3. Reading the pattern: moisture, dirt, or ageing?</h2>
+<p>The combination of value, ratio and behaviour usually points at the cause:</p>
+<ul>
+<li><strong>Low reading, low PI, improves after cleaning and drying</strong> → surface contamination or moisture in the terminal box. Clean, dry, check the box sealing and the anti-condensation heaters, then retest.</li>
+<li><strong>Low reading on all phases together, worse after a long stop in humid weather</strong> → moisture absorbed into the winding. A controlled dry-out (space heaters, or low-voltage heating per the manufacturer&#x27;s method) followed by a retest tells you if it recovers.</li>
+<li><strong>One phase far below the others</strong> → local damage: a chafed lead, a cracked bushing, water tracking down one cable core. Split the circuit and test sections separately until the weak part is isolated.</li>
+<li><strong>Slow, steady fall over years with a falling PI</strong> → thermal ageing of the insulation itself. No cleaning fixes that; plan the rewind or replacement before it chooses the date for you.</li>
+<li><strong>Reading collapses or will not rise at all</strong> → a solid earth fault or heavy water ingress. Do not energise; find it with sectional testing.</li>
+</ul>
+<p>Test phase-to-earth and, where the links allow, phase-to-phase as well. Earth faults are the common case, but phase-to-phase weakness is exactly what turns into a violent failure at switch-on.</p>
+<h2>4. The routine that makes readings worth having</h2>
+<ul>
+<li><strong>Test on a schedule, the same way every time</strong>: same voltage, same connection points, same timing, temperature recorded. Consistency is what makes a trend.</li>
+<li><strong>Always test after</strong> a long stop, a flood or washdown, a rewind, or any earth-fault trip before re-energising.</li>
+<li><strong>Check the anti-condensation heaters</strong> on standby motors — a dead heater in a humid plant is how a healthy motor meggers badly after every shutdown.</li>
+<li><strong>Record the actual numbers</strong>, not &quot;IR OK&quot;: date, machine, temperature, test voltage, 1-minute and 10-minute values, PI, and what you did about it.</li>
+</ul>
+<h2>The pattern behind the numbers</h2>
+<p>A megger reading is not a verdict; it is one sample of a moving condition. <strong>Set the test up cleanly, correct for temperature, read the ratio as well as the value, and judge the machine against its own history.</strong> Do that and insulation testing stops being an argument about a single number and becomes what it should be: the cheapest failure prediction on the plant.</p>
+<hr/>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li>📘 <a href="https://mahmoudemadeg.gumroad.com/l/zoofzc">Motor Maintenance &amp; Insulation Testing Log</a> — record megger, PI/DAR, temperature and trend per motor in one Excel system, with flags for readings that need action ($19).</li>
+<li>📗 <a href="https://mahmoudemadeg.gumroad.com/l/fhhera">Electrical Troubleshooting Quick Guides</a> — motor, generator and VFD fault-finding guides in the order that finds the cause fastest ($14).</li>
+</ul>
+<p>🛠️ <strong>Need it written for your plant?</strong> I also take custom work on Fiverr: <a href="https://www.fiverr.com/mahmoud_emad97/write-sops-and-lockout-tagout-safety-procedures-for-your-plant">SOPs &amp; lockout/tagout procedures</a> and <a href="https://www.fiverr.com/mahmoud_emad97/write-maintenance-manuals-and-troubleshooting-guides-for-equipment">maintenance manuals &amp; troubleshooting guides</a>, in English or Arabic.</p>
+<p><em>Mahmoud Emad is a Senior Electrical Maintenance Engineer / Rig Electrician with the Egyptian Drilling Company, maintaining generator sets, high-power VFDs, MCC/switchgear and PLC systems in drilling and heavy industry.</em></p>
+</main>
+<footer>
+  <p><strong>Mahmoud Emad</strong> — Senior Electrical Maintenance Engineer / Rig Electrician, Egyptian Drilling Company. Practical guides and templates for maintenance engineers: <a href="https://mahmoudemadeg.gumroad.com">mahmoudemadeg.gumroad.com</a></p>
+  <p class="fine">© Mahmoud Emad. Generic standard-practice guidance for trained personnel — always follow your site procedures and the manufacturer's manual.</p>
+</footer>
+</body>
+</html>
