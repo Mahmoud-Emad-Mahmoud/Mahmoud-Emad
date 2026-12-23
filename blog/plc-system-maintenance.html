@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PLC Stopped, Faulted or Lost Its Program? Backups, Batteries, Fans and I/O Checks That Prevent It</title>
+<meta name="description" content="Most PLC outages are made worse by old backups, expired batteries, hot cabinets and unproved I/O. The maintenance checks that stop a CPU fault becoming a lost week."/>
+<link rel="canonical" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/plc-system-maintenance.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="PLC Stopped, Faulted or Lost Its Program? Backups, Batteries, Fans and I/O Checks That Prevent It"/>
+<meta property="og:description" content="Most PLC outages are made worse by old backups, expired batteries, hot cabinets and unproved I/O. The maintenance checks that stop a CPU fault becoming a lost week."/>
+<meta property="og:url" content="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/plc-system-maintenance.html"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/blog/">Maintenance Field Notes</a>
+  <nav><a href="https://mahmoud-emad-mahmoud.github.io/Mahmoud-Emad/">Portfolio</a> · <a href="https://mahmoudemadeg.gumroad.com">Store</a></nav>
+</header>
+<main>
+<h1>PLC Stopped, Faulted or Lost Its Program? Backups, Batteries, Fans and I/O Checks That Prevent It</h1>
+<p><em>Maintenance Field Notes — by Mahmoud Emad, Senior Electrical Maintenance Engineer</em></p>
+<p>The worst PLC fault is rarely the one on the screen. It is the one you discover at 2 a.m. when the CPU is in fault, production is waiting, and nobody can answer three simple questions: where is the latest program backup, when was the battery last changed, and has anyone ever tested the spare power supply sitting in the store? The hardware may be repairable in an hour. Recovering an undocumented program, lost setpoints and unknown I/O wiring can take days.</p>
+<p>Most PLC systems do not need constant attention — they need the right attention, on a schedule. A PLC cabinet that is clean, cool, backed up and periodically proved will run for years. One that is only opened after a trip is a failure waiting for a power cut to reveal it. The checks below are in the order that prevents the longest outages first.</p>
+<blockquote>
+<p><strong>Safety first.</strong> A PLC cabinet contains live control and often power circuits, and forcing an output can start machinery without warning. Never force inputs or outputs, change a program, or replace modules on a running process unless you are authorised, the process is in a safe state, and the change is agreed with operations. Isolate, lock out (LOTO) and prove dead before working on wiring, and treat every output as capable of energising a contactor, valve or drive. Follow your site procedures and the manufacturer&#x27;s manual.</p>
+</blockquote>
+<h2>1. Backups: a file you have never restored is a hope, not a backup</h2>
+<p>Start here, because everything else is recoverable if the program is safe. For every PLC, keep a dated backup that includes more than the logic: the hardware configuration, network addresses, HMI project, drive parameters where they are set over the network, recipes and setpoints, passwords held through your site&#x27;s proper custody process, and a note of the software version needed to open it. A backup that needs a laptop nobody owns any more is only half a backup.</p>
+<p>Then prove it: open the backup offline, check it matches the running system, and record the date and who verified it. Take a fresh backup after every program change, keep at least two copies in different places, and label them with machine, date and revision so nobody loads last year&#x27;s program over this year&#x27;s modifications. Record what a restore involves — memory card or cable, whether the CPU must stop, how retentive data is handled — while the person who knows is still on site.</p>
+<h2>2. Batteries and memory retention: the silent expiry date</h2>
+<p>Many older PLCs keep their program and retentive data alive with a battery. It does its job quietly for years, then the cabinet is powered down for a weekend shutdown and the program is gone on Monday. Newer controllers often use non-volatile memory, but may still rely on a battery or capacitor for the real-time clock and retained values — check the manual for your exact model rather than assuming.</p>
+<p>Put every PLC battery on the PM system with its installation date and the manufacturer&#x27;s recommended replacement interval. Check the battery alarm or diagnostic LED on rounds; a low-battery warning that nobody acknowledges is just a delayed program loss. Replace batteries only by the manufacturer&#x27;s method — on some systems the CPU must stay powered during the change, on others the opposite applies — and never pull a battery to &quot;test&quot; it on a system whose program you cannot reload.</p>
+<h2>3. Power supply, heat and cabinet condition</h2>
+<p>Heat and dust kill more control electronics than electrical faults do. Check that cabinet fans actually run, filters are clean and door seals keep dust out. A blocked filter raises internal temperature slowly, ages power-supply capacitors, and produces the classic intermittent fault that disappears whenever the door is opened.</p>
+<p>Check the 24 V DC control supply under load: a supply that sags when contactors and solenoids pull in causes random input dropouts and CPU resets that look like program bugs. Look for swollen capacitors, discoloured terminals and cables chafing on door edges, and tighten terminals to the specified torque during a planned stop. Keep a tested spare power supply for each critical cabinet — powered up and loaded, not sealed in a box since 2019.</p>
+<h2>4. I/O checks: prove the field device before blaming the program</h2>
+<p>When a machine will not start, work from the field towards the CPU. Is the sensor actually made? Is there supply voltage at the sensor, and does the signal reach the input terminal? Does the input LED or diagnostic change state, and does the program see it? A surprising share of &quot;PLC faults&quot; are a failed proximity switch, a broken cable in a drag chain, a blown input-group fuse or a lost common wire.</p>
+<p>For outputs, check in the other direction: is the output commanded, is there voltage at the terminal, does the contactor or solenoid respond, and is the feedback contact telling the truth? Interposing relays deserve the same suspicion as any other relay — a welded or high-resistance contact can leave an output half-alive.</p>
+<p>Prove critical safety-related and standby I/O during planned stops, following site test procedures, and record failures as dated defects. Keep drawings current: one undocumented wire moved during a breakdown becomes next year&#x27;s two-hour fault-find.</p>
+<h2>5. Communications and the HMI: record it before you need it</h2>
+<p>Network faults present as frozen screens and stale values. Keep a register of device addresses, switch ports and which HMI talks to which controller, and photograph cabinet interiors after any change. Check Ethernet cables are seated and not crushed by the door, and that spare ports and patch leads exist before a failure, not after.</p>
+<p>Never change an address, swap a switch for a different configuration, or update firmware on a running system to &quot;see if it helps&quot;. Firmware updates in particular belong in a planned stop with a verified backup and a rollback plan, following the manufacturer&#x27;s release notes.</p>
+<h2>6. Spares and obsolescence: know what you cannot buy</h2>
+<p>List every CPU, power supply, I/O module and HMI by exact part number and firmware, and check which are still supported. A module that was standard ten years ago may now be repair-only or available solely as refurbished stock with long lead times. For critical lines, that list is the difference between a planned migration and an emergency rebuild.</p>
+<p>Test critical spares periodically where the manufacturer allows it, rotate them if appropriate, and store them clean, dry and labelled with the machine they belong to. A spare that turns out to be the wrong voltage variant is not a spare.</p>
+<h2>The pattern behind reliable PLC systems</h2>
+<p>PLCs rarely fail because the logic was wrong. They fail because the backup was old, the battery expired, the cabinet overheated, a sensor cable broke, or the only person who knew the system left. <strong>Keep verified backups, replace batteries on schedule, keep cabinets clean and cool, prove I/O from the field inwards, record the network, and know which spares you can still buy.</strong> Do those six things and a PLC fault becomes an hour&#x27;s work instead of a lost week.</p>
+<hr/>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li>📘 <a href="https://mahmoudemadeg.gumroad.com/l/srtrnx">PLC &amp; Control System Maintenance Handbook</a> — backups, batteries, cabinet care, I/O proving and spares planning for working maintenance teams, in a 22-page PDF ($16).</li>
+<li>📗 <a href="https://mahmoudemadeg.gumroad.com/l/uzamra">Daily Electrical Walk-Around Checklist</a> — a free structured daily round covering MCCs, motors, generators and control cabinets, so small warnings get recorded instead of walked past ($0).</li>
+</ul>
+<p>🛠️ <strong>Need it written for your plant?</strong> I also take custom work on Fiverr: <a href="https://www.fiverr.com/mahmoud_emad97/write-sops-and-lockout-tagout-safety-procedures-for-your-plant">SOPs &amp; lockout/tagout procedures</a> and <a href="https://www.fiverr.com/mahmoud_emad97/write-maintenance-manuals-and-troubleshooting-guides-for-equipment">maintenance manuals &amp; troubleshooting guides</a>, in English or Arabic.</p>
+<p><em>Mahmoud Emad is a Senior Electrical Maintenance Engineer / Rig Electrician with the Egyptian Drilling Company, maintaining generator sets, high-power VFDs, MCC/switchgear and PLC systems in drilling and heavy industry.</em></p>
+</main>
+<footer>
+  <p><strong>Mahmoud Emad</strong> — Senior Electrical Maintenance Engineer / Rig Electrician, Egyptian Drilling Company. Practical guides and templates for maintenance engineers: <a href="https://mahmoudemadeg.gumroad.com">mahmoudemadeg.gumroad.com</a></p>
+  <p class="fine">© Mahmoud Emad. Generic standard-practice guidance for trained personnel — always follow your site procedures and the manufacturer's manual.</p>
+</footer>
+</body>
+</html>
